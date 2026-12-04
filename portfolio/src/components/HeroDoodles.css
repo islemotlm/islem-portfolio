@@ -1,0 +1,126 @@
+.mgn-hero-effects {
+  position: absolute;
+  z-index: 0;
+  inset: -8% -3%;
+  pointer-events: none;
+}
+
+.mgn-hero-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: clamp(280px, 44cqi, 620px);
+  height: clamp(190px, 28cqi, 380px);
+  border-radius: 50%;
+  opacity: 0.32;
+  filter: blur(clamp(60px, 7vw, 100px));
+  will-change: transform, opacity;
+}
+
+.mgn-hero-glow--blue {
+  background: radial-gradient(ellipse at 38% 42%, rgba(125, 132, 239, 0.62), rgba(125, 132, 239, 0.24) 48%, transparent 76%);
+  animation: mgn-hero-glow-blue 18s ease-in-out infinite alternate;
+}
+
+.mgn-hero-glow--violet {
+  left: 54%;
+  top: 56%;
+  width: clamp(240px, 38cqi, 540px);
+  height: clamp(170px, 23cqi, 320px);
+  background: radial-gradient(ellipse at 55% 48%, rgba(163, 145, 245, 0.5), rgba(163, 145, 245, 0.18) 48%, transparent 76%);
+  animation: mgn-hero-glow-violet 16s ease-in-out infinite alternate;
+}
+
+.mgn-hero-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--mgn-pen);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mgn-hero-doodle-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.mgn-hero-doodle-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgn-hero-doodle-float 6.5s ease-in-out 3.4s infinite alternate;
+}
+
+.mgn-hero-doodle-float--right {
+  animation-delay: 3.9s;
+}
+
+.mgn-hero-doodle-float--lower {
+  animation-delay: 4.4s;
+}
+
+@keyframes mgn-hero-glow-blue {
+  from {
+    transform: translate3d(-53%, -50%, 0) scale(0.96);
+    opacity: 0.29;
+  }
+  to {
+    transform: translate3d(-47%, -53%, 0) scale(1.08);
+    opacity: 0.36;
+  }
+}
+
+@keyframes mgn-hero-glow-violet {
+  from {
+    transform: translate3d(-48%, -51%, 0) scale(1.04);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(-54%, -47%, 0) scale(0.94);
+    opacity: 0.34;
+  }
+}
+
+@keyframes mgn-hero-doodle-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  to {
+    transform: translate3d(0, -4px, 0) rotate(1deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .mgn-hero-doodles {
+    display: none;
+  }
+
+  .mgn-hero-glow {
+    width: 82cqi;
+    height: 38cqi;
+    filter: blur(60px);
+    opacity: 0.27;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mgn-hero-glow,
+  .mgn-hero-doodle-float {
+    animation: none;
+    will-change: auto;
+  }
+
+  .mgn-hero-doodle-stroke {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mgn-hero-doodle-stroke {
+    stroke-dashoffset: 1;
+  }
+}

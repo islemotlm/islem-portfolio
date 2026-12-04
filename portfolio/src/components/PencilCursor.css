@@ -1,0 +1,127 @@
+.pencil-cursor-trail,
+.pencil-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.pencil-cursor-trail {
+  z-index: 9998;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.pencil-cursor {
+  z-index: 9999;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  transform: translate3d(var(--cursor-x, -3px), var(--cursor-y, -30px), 0);
+  transform-origin: 3px 30px;
+  will-change: transform, opacity;
+}
+
+.pencil-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.pencil-cursor__svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  transform-origin: 3px 30px;
+  transition: transform 160ms ease-out;
+}
+
+.pencil-cursor[data-interactive="true"] .pencil-cursor__svg {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.pencil-cursor__body {
+  fill: #e3e0d7;
+  stroke: #45464a;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pencil-cursor__wood {
+  fill: #c9b99b;
+  stroke: #45464a;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.pencil-cursor__graphite,
+.pencil-cursor__cap,
+.pencil-cursor__detail {
+  fill: none;
+  stroke: #45464a;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pencil-cursor__lead {
+  fill: none;
+  stroke: #292a2d;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.pencil-cursor__detail {
+  stroke: #7d84ef;
+  stroke-width: 0.65;
+  opacity: 0.75;
+}
+
+.pencil-cursor__mark {
+  fill: none;
+  stroke: #7d84ef;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.pencil-cursor[data-clicked="true"] .pencil-cursor__mark {
+  animation: pencil-cursor-mark 420ms ease-out both;
+}
+
+@keyframes pencil-cursor-mark {
+  12% {
+    opacity: 0.9;
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+  }
+  48% {
+    opacity: 0.8;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+html.has-pencil-cursor,
+html.has-pencil-cursor body,
+html.has-pencil-cursor body * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pencil-cursor-trail,
+  .pencil-cursor {
+    display: none;
+  }
+
+  html.has-pencil-cursor,
+  html.has-pencil-cursor body,
+  html.has-pencil-cursor body * {
+    cursor: auto !important;
+  }
+}
